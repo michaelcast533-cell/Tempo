@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingresar — Tempo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{amarillo:'#E9FF7B',beige:'#DDD4C0'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body{background:#000;}
+    .input-field{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:.75rem;padding:.75rem 1rem;width:100%;color:#fff;font-size:.875rem;transition:border-color .2s,background .2s;outline:none;}
+    .input-field::placeholder{color:rgba(255,255,255,0.25);}
+    .input-field:focus{border-color:#E9FF7B;background:rgba(233,255,123,0.04);}
+    .btn-primary{background:#E9FF7B;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.875rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;cursor:pointer;}
+    .btn-primary:hover{opacity:.88;}
+    .btn-google{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;padding:.875rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:background .2s,border-color .2s;cursor:pointer;}
+    .btn-google:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.2);}
+    .shape-oval{border-radius:50%;filter:blur(80px);pointer-events:none;}
+    .outline-circle{border-radius:50%;border:1.5px solid #E9FF7B;opacity:0.14;pointer-events:none;position:absolute;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .animate-spin{animation:spin 1s linear infinite;}
+  </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex">
+
+  <!-- Left panel — visual -->
+  <div class="hidden lg:flex flex-col justify-between w-[480px] shrink-0 relative overflow-hidden p-12" style="background:#080808;border-right:1px solid rgba(255,255,255,0.06)">
+    <div class="shape-oval absolute -top-24 -left-24 w-80 h-80" style="background:radial-gradient(ellipse,rgba(233,255,123,0.18) 0%,transparent 70%)"></div>
+    <div class="shape-oval absolute bottom-0 right-0 w-64 h-64" style="background:radial-gradient(ellipse,rgba(233,255,123,0.08) 0%,transparent 70%)"></div>
+    <div class="outline-circle w-48 h-48" style="top:33%;right:-3rem"></div>
+    <div class="outline-circle w-24 h-24" style="bottom:5rem;left:3rem"></div>
+
+    <a href="index.html" class="flex items-center gap-2.5 relative z-10">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:#E9FF7B">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="#000" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg>
+      </div>
+      <span class="text-xl font-black">Tempo</span>
+    </a>
+
+    <div class="relative z-10">
+      <h2 class="text-3xl font-black leading-tight mb-4">Donde los<br/><span style="color:#E9FF7B">deadlines</span><br/>se cumplen.</h2>
+      <p class="text-sm text-white/40 leading-relaxed mb-10">Gestión de entregables automática para equipos que operan con excelencia.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07)">
+          <div class="text-3xl font-black" style="color:#E9FF7B">96%</div>
+          <div class="text-xs text-white/35 mt-1">Tasa de entrega promedio</div>
+        </div>
+        <div class="rounded-2xl p-5" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07)">
+          <div class="text-3xl font-black">-71%</div>
+          <div class="text-xs text-white/35 mt-1">Deadlines perdidos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel — form -->
+  <div class="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
+    <div class="shape-oval absolute top-0 right-0 w-96 h-96 pointer-events-none" style="background:radial-gradient(ellipse,rgba(233,255,123,0.05) 0%,transparent 70%)"></div>
+
+    <div class="w-full max-w-md relative z-10">
+      <a href="index.html" class="flex lg:hidden items-center gap-2 mb-10">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#E9FF7B">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#000" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg>
+        </div>
+        <span class="font-bold">Tempo</span>
+      </a>
+
+      <h1 class="text-3xl font-black mb-2">Bienvenido de vuelta</h1>
+      <p class="text-sm text-white/40 mb-8">Ingresa a tu workspace de Tempo.</p>
+
+      <button onclick="handleGoogleLogin()" class="btn-google mb-6" id="googleBtn">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span id="googleBtnText">Continuar con Google</span>
+      </button>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="flex-1 h-px" style="background:rgba(255,255,255,0.08)"></div>
+        <span class="text-xs text-white/25 font-medium">o con tu correo</span>
+        <div class="flex-1 h-px" style="background:rgba(255,255,255,0.08)"></div>
+      </div>
+
+      <form onsubmit="handleEmailLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-white/50 mb-2">Correo electrónico</label>
+          <input type="email" id="email" placeholder="tu@empresa.com" class="input-field" required />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-semibold text-white/50">Contraseña</label>
+            <a href="#" class="text-xs font-semibold" style="color:#E9FF7B">¿Olvidaste tu contraseña?</a>
+          </div>
+          <input type="password" id="password" placeholder="••••••••" class="input-field" required />
+        </div>
+
+        <div id="errorMsg" class="hidden rounded-xl px-4 py-3 text-sm" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171">
+          Correo o contraseña incorrectos. Intenta de nuevo.
+        </div>
+
+        <button type="submit" class="btn-primary mt-2" id="loginBtn">
+          <span id="loginBtnText">Ingresar</span>
+          <svg id="loginSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-white/30 mt-6">
+        ¿Aún no tienes cuenta?
+        <a href="onboarding.html" class="font-semibold ml-1" style="color:#E9FF7B">Comenzar gratis</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function handleGoogleLogin() {
+      const btn = document.getElementById('googleBtn');
+      document.getElementById('googleBtnText').textContent = 'Conectando...';
+      btn.disabled = true; btn.style.opacity = '0.6';
+      localStorage.setItem('tempo_user_name', 'Mi cuenta');
+      setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+    }
+    function handleEmailLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const txt = document.getElementById('loginBtnText');
+      const spin = document.getElementById('loginSpinner');
+      const err = document.getElementById('errorMsg');
+      err.classList.add('hidden');
+      txt.textContent = 'Ingresando...';
+      spin.classList.remove('hidden');
+      btn.disabled = true; btn.style.opacity = '0.7';
+      setTimeout(() => {
+        const email = document.getElementById('email').value;
+        if (email && email.includes('@')) {
+          const name = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+          localStorage.setItem('tempo_user_name', name);
+          window.location.href = 'index.html';
+        } else {
+          err.classList.remove('hidden');
+          txt.textContent = 'Ingresar';
+          spin.classList.add('hidden');
+          btn.disabled = false; btn.style.opacity = '1';
+        }
+      }, 1400);
+    }
+  </script>
+</body>
+</html>

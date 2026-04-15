@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integraciones Enterprise — Tempo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{amarillo:'#E9FF7B'},fontFamily:{sans:['Inter','system-ui','sans-serif']},animation:{'fade-up':'fadeUp 0.6s ease-out both'},keyframes:{fadeUp:{'0%':{opacity:'0',transform:'translateY(20px)'},'100%':{opacity:'1',transform:'translateY(0)'}}}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body{background:#000;}
+    .card-dark{background:#0d0d0d;border:1px solid rgba(255,255,255,0.07);border-radius:1.25rem;transition:border-color .25s;}
+    .card-dark:hover{border-color:rgba(233,255,123,0.22);}
+    .btn-primary{background:#E9FF7B;color:#000;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;}
+    .btn-primary:hover{opacity:.88;}
+    .btn-dark{background:#000;color:#E9FF7B;border:2px solid #E9FF7B;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;}
+    .btn-dark:hover{opacity:.85;}
+    .btn-ghost{background:transparent;color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.15);font-weight:600;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.25rem;border-radius:.75rem;font-size:.8rem;transition:border-color .2s,color .2s;}
+    .btn-ghost:hover{border-color:#E9FF7B;color:#E9FF7B;}
+    .accent-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E9FF7B;margin-bottom:.75rem;}
+    .accent-tag::before{content:'';display:inline-block;width:1.5rem;height:2px;background:#E9FF7B;margin-right:.5rem;vertical-align:middle;}
+    .shape-oval{border-radius:50%;filter:blur(80px);pointer-events:none;position:absolute;}
+    .badge-new{background:rgba(233,255,123,0.12);border:1px solid rgba(233,255,123,0.25);color:#E9FF7B;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:9999px;}
+    .badge-soon{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.35);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .5rem;border-radius:9999px;}
+  </style>
+</head>
+<body class="text-white font-sans antialiased">
+
+  <nav class="fixed top-0 inset-x-0 z-50 border-b border-white/5 backdrop-blur-xl" style="background:rgba(0,0,0,0.85)">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#E9FF7B">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#000" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg>
+        </div>
+        <span class="font-black">Tempo</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="../login.html" id="navLoginBtn" class="hidden md:inline text-sm text-white/50 hover:text-white transition-colors">Ingresar</a>
+        <a href="../onboarding.html" class="btn-primary text-sm px-4 py-2">Comenzar gratis</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative pt-36 pb-20 overflow-hidden">
+    <div class="shape-oval top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px]" style="background:radial-gradient(ellipse,rgba(233,255,123,0.08) 0%,transparent 70%)"></div>
+    <div class="relative max-w-4xl mx-auto px-6">
+      <div class="text-sm text-white/30 mb-6">
+        <a href="../index.html" class="hover:text-white transition-colors">Inicio</a><span class="mx-2">/</span>
+        <a href="../index.html#features" class="hover:text-white transition-colors">Funciones</a><span class="mx-2">/</span>
+        <span class="text-white/60">Integraciones</span>
+      </div>
+      <div class="flex items-center gap-4 mb-6 animate-fade-up">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(233,255,123,0.1);border:1px solid rgba(233,255,123,0.2)">
+          <svg class="w-7 h-7 text-amarillo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        </div>
+        <div class="accent-tag">Función</div>
+      </div>
+      <h1 class="text-5xl sm:text-6xl font-black tracking-tight leading-tight mb-6 animate-fade-up" style="animation-delay:.1s">
+        Integraciones<br/><span style="color:#E9FF7B">Enterprise</span>
+      </h1>
+      <p class="text-xl text-white/45 max-w-2xl leading-relaxed animate-fade-up" style="animation-delay:.2s">
+        Tempo se conecta con las herramientas que ya usa tu organización. CRMs, ERPs, plataformas de mensajería, hojas de cálculo y gestores de proyectos en un solo hub.
+      </p>
+      <div class="mt-8 animate-fade-up" style="animation-delay:.3s">
+        <a href="../onboarding.html" class="btn-primary">Conectar mis herramientas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integration grid -->
+  <section class="py-16 border-y border-white/5" style="background:#070707">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="accent-tag">Integraciones disponibles</div>
+      <h2 class="text-3xl font-black mb-10">Conectado con tu stack</h2>
+
+      <!-- Comunicación -->
+      <div class="mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">Comunicación & Notificaciones</div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(37,211,102,0.12)">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <div class="font-semibold text-sm">WhatsApp Business</div>
+                <span class="badge-new">Activo</span>
+              </div>
+              <div class="text-xs text-white/30 truncate">API oficial Meta · Alertas directas</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(76,154,255,0.12)">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#4A9EFF"><path d="M11.571 11.429c0 2.893-2.356 5.143-5.143 5.143S1.286 14.322 1.286 11.43 3.641 6.286 6.428 6.286s5.143 2.25 5.143 5.143zm11.143 0c0 2.893-2.25 5.143-5.143 5.143-2.892 0-5.142-2.25-5.142-5.143s2.25-5.143 5.142-5.143c2.893 0 5.143 2.25 5.143 5.143zM6.429 18.286C3.214 18.286.143 19.714 0 23.143h12.857c-.144-3.429-3.215-4.857-6.428-4.857zm11.142 0c-3.214 0-6.285 1.428-6.428 4.857H24c-.143-3.429-3.215-4.857-6.429-4.857z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Slack</div>
+              <div class="text-xs text-white/30">Alertas en canales y DMs</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(0,120,212,0.12)">
+              <svg class="w-5 h-5" fill="#0078D4" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Microsoft Teams</div>
+              <div class="text-xs text-white/30">Integración nativa corporativa</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(233,255,123,0.08)">
+              <svg class="w-5 h-5 text-amarillo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Email (SMTP / Resend)</div>
+              <div class="text-xs text-white/30">Recordatorios personalizados</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CRM & ERP -->
+      <div class="mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">CRM & ERP</div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,122,0,0.12)">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FF7A00"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <div class="font-semibold text-sm">HubSpot</div>
+                <span class="badge-new">Activo</span>
+              </div>
+              <div class="text-xs text-white/30">CRM, Marketing & Sales Hub</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(0,161,224,0.12)">
+              <svg class="w-5 h-5" fill="#00A1E0" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2a8 8 0 110 16A8 8 0 0112 4z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Salesforce</div>
+              <div class="text-xs text-white/30">CRM & Sales Cloud</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(0,114,239,0.12)">
+              <svg class="w-5 h-5" fill="#0072EF" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm8 7L4 6v12l8-7zm0 0l8 7V6l-8 7z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">SAP</div>
+              <div class="text-xs text-white/30">ERP empresarial</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(233,255,123,0.1)">
+              <svg class="w-5 h-5 text-amarillo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <div class="font-semibold text-sm">Grain</div>
+                <span class="badge-new">Nativo</span>
+              </div>
+              <div class="text-xs text-white/30">Gestión de indicadores</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Productividad -->
+      <div class="mb-10">
+        <div class="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">Productividad & Gestión de Proyectos</div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(0,82,204,0.12)">
+              <svg class="w-5 h-5" fill="#0052CC" viewBox="0 0 24 24"><path d="M11.571 11.429H6.286v5.142h5.285v-5.142zM17.714 5.286h-5.143v5.143h5.143V5.286zM5.714 0H.571v5.143h5.143V0zM11.571 5.286H6.286v5.143h5.285V5.286z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Jira</div>
+              <div class="text-xs text-white/30">Sincroniza tickets e issues</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(252,75,108,0.12)">
+              <svg class="w-5 h-5" fill="#FC4B6C" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Asana</div>
+              <div class="text-xs text-white/30">Proyectos y tareas</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.06)">
+              <svg class="w-5 h-5" fill="white" viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Notion</div>
+              <div class="text-xs text-white/30">Bases de conocimiento</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(0,114,239,0.12)">
+              <svg class="w-5 h-5" fill="#0072EF" viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14H8v-2h4v2zm4-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Microsoft Excel / 365</div>
+              <div class="text-xs text-white/30">Importa y exporta .xlsx</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.06)">
+              <svg class="w-5 h-5" fill="#4285F4" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm mb-0.5">Google Calendar</div>
+              <div class="text-xs text-white/30">Sincroniza eventos y deadlines</div>
+            </div>
+          </div>
+
+          <div class="card-dark p-5 flex items-center gap-4" style="border-style:dashed">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(255,255,255,0.04)">
+              <svg class="w-5 h-5 text-white/20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <div class="font-semibold text-sm text-white/40">Próximamente</div>
+                <span class="badge-soon">Soon</span>
+              </div>
+              <div class="text-xs text-white/20">Más plataformas en camino</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- API -->
+  <section class="py-20 max-w-5xl mx-auto px-6">
+    <div class="accent-tag">Para desarrolladores</div>
+    <h2 class="text-3xl font-black mb-4">API & Webhooks</h2>
+    <p class="text-white/40 text-sm max-w-xl leading-relaxed mb-8">¿Tu herramienta no está en la lista? Usa nuestra API REST o webhooks para construir la integración que necesitas. Documentación completa disponible.</p>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="card-dark p-6">
+        <div class="text-2xl mb-3">🔌</div>
+        <h3 class="font-bold mb-2">API REST</h3>
+        <p class="text-white/35 text-sm leading-relaxed">Endpoints para crear entregables, actualizar estados y consultar métricas desde cualquier sistema.</p>
+      </div>
+      <div class="card-dark p-6" style="border-color:rgba(233,255,123,0.15)">
+        <div class="text-2xl mb-3">⚡</div>
+        <h3 class="font-bold mb-2">Webhooks</h3>
+        <p class="text-white/35 text-sm leading-relaxed">Recibe notificaciones en tiempo real cuando cambia el estado de un entregable o se activa una escalación.</p>
+      </div>
+      <div class="card-dark p-6">
+        <div class="text-2xl mb-3">🔒</div>
+        <h3 class="font-bold mb-2">SSO / SAML</h3>
+        <p class="text-white/35 text-sm leading-relaxed">Autenticación única para organizaciones enterprise. Compatible con Okta, Azure AD y Google Workspace.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6">
+    <div class="max-w-2xl mx-auto rounded-3xl overflow-hidden p-12 text-center relative" style="background:#E9FF7B">
+      <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-15" style="background:#000"></div>
+      <h2 class="text-3xl font-black text-black mb-4 relative">Tempo vive en<br/>tu stack actual.</h2>
+      <p class="text-black/50 text-sm mb-8 relative">Conecta tus herramientas en minutos. Gratis para empezar.</p>
+      <div class="flex flex-wrap gap-3 justify-center relative">
+        <a href="../onboarding.html" class="btn-dark">
+          Comenzar gratis
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="https://wa.me/573163428340" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm border-2 border-black text-black hover:bg-black hover:text-amarillo transition-colors">
+          Hablar con ventas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-white/20">
+    <a href="../index.html" class="hover:text-white/40 transition-colors">← Volver al inicio</a>
+    <span class="mx-4">·</span><span>© 2026 Tempo, Inc.</span>
+  </footer>
+  <script>
+    (function(){const n=localStorage.getItem('tempo_user_name'),b=document.getElementById('navLoginBtn');if(n&&b){b.textContent=n;b.style.color='#E9FF7B';b.style.fontWeight='700';b.href='#';}})();
+  </script>
+</body>
+</html>

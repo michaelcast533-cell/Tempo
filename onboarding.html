@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear cuenta — Tempo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{amarillo:'#E9FF7B'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body{background:#000;}
+    .input-field{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:.75rem;padding:.75rem 1rem;width:100%;color:#fff;font-size:.875rem;transition:border-color .2s;outline:none;}
+    .input-field::placeholder{color:rgba(255,255,255,0.25);}
+    .input-field:focus{border-color:#E9FF7B;background:rgba(233,255,123,0.04);}
+    select.input-field option{background:#111;color:#fff;}
+    .btn-primary{background:#E9FF7B;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.875rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;cursor:pointer;border:none;}
+    .btn-primary:hover{opacity:.88;}
+    .btn-ghost{background:transparent;color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.12);font-weight:600;display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.875rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:border-color .2s,color .2s;cursor:pointer;}
+    .btn-ghost:hover{border-color:rgba(255,255,255,0.25);color:#fff;}
+    .btn-google{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.75rem;width:100%;padding:.875rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:background .2s;cursor:pointer;}
+    .btn-google:hover{background:rgba(255,255,255,0.09);}
+    .usecase-card{background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1.25rem;cursor:pointer;transition:border-color .2s,background .2s;}
+    .usecase-card:hover{border-color:rgba(233,255,123,0.3);background:rgba(233,255,123,0.04);}
+    .usecase-card.selected{border-color:#E9FF7B;background:rgba(233,255,123,0.08);}
+    .step-indicator{width:2rem;height:2rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;transition:background .2s,color .2s;}
+    .step-indicator.active{background:#E9FF7B;color:#000;}
+    .step-indicator.done{background:rgba(233,255,123,0.15);color:#E9FF7B;}
+    .step-indicator.inactive{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.3);}
+    .shape-oval{border-radius:50%;filter:blur(80px);pointer-events:none;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .animate-spin{animation:spin 1s linear infinite;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .animate-fade-up{animation:fadeUp .4s ease-out both;}
+  </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top bar -->
+  <header class="flex items-center justify-between px-6 h-16 border-b" style="border-color:rgba(255,255,255,0.06)">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#E9FF7B">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#000" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg>
+      </div>
+      <span class="font-black">Tempo</span>
+    </a>
+
+    <!-- Step indicators -->
+    <div class="flex items-center gap-3" id="stepIndicators">
+      <div class="step-indicator active" id="ind1">1</div>
+      <div class="w-8 h-px" style="background:rgba(255,255,255,0.1)"></div>
+      <div class="step-indicator inactive" id="ind2">2</div>
+      <div class="w-8 h-px" style="background:rgba(255,255,255,0.1)"></div>
+      <div class="step-indicator inactive" id="ind3">3</div>
+    </div>
+
+    <a href="login.html" class="text-xs text-white/40 hover:text-white transition-colors">Ya tengo cuenta</a>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
+    <div class="shape-oval absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none" style="background:radial-gradient(ellipse,rgba(233,255,123,0.06) 0%,transparent 70%)"></div>
+
+    <div class="w-full max-w-lg relative z-10">
+
+      <!-- ── STEP 1: Account ── -->
+      <div id="step1" class="animate-fade-up">
+        <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#E9FF7B">Paso 1 de 3</div>
+        <h1 class="text-3xl font-black mb-2">Crea tu cuenta</h1>
+        <p class="text-sm text-white/40 mb-8">Gratis para empezar. Sin tarjeta de crédito.</p>
+
+        <button onclick="handleGoogleSignup()" class="btn-google mb-5" id="googleSignupBtn">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span id="googleSignupText">Registrarse con Google</span>
+        </button>
+
+        <div class="flex items-center gap-4 mb-5">
+          <div class="flex-1 h-px" style="background:rgba(255,255,255,0.08)"></div>
+          <span class="text-xs text-white/25">o con correo</span>
+          <div class="flex-1 h-px" style="background:rgba(255,255,255,0.08)"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-white/45 mb-2">Nombre</label>
+              <input type="text" placeholder="María" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white/45 mb-2">Apellido</label>
+              <input type="text" placeholder="García" class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Correo corporativo</label>
+            <input type="email" placeholder="maria@empresa.com" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Teléfono (WhatsApp)</label>
+            <input type="tel" placeholder="+57 300 000 0000" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Contraseña</label>
+            <input type="password" placeholder="Mín. 8 caracteres" class="input-field" />
+          </div>
+          <button onclick="goStep(2)" class="btn-primary mt-2">
+            Continuar
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-white/20 mt-5">Al crear tu cuenta aceptas los <a href="#" class="text-white/40 hover:text-white">Términos</a> y la <a href="#" class="text-white/40 hover:text-white">Política de privacidad</a>.</p>
+      </div>
+
+      <!-- ── STEP 2: Company ── -->
+      <div id="step2" class="hidden animate-fade-up">
+        <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#E9FF7B">Paso 2 de 3</div>
+        <h1 class="text-3xl font-black mb-2">Tu organización</h1>
+        <p class="text-sm text-white/40 mb-8">Cuéntanos sobre tu empresa para personalizar Tempo.</p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Nombre de la empresa</label>
+            <input type="text" placeholder="Acme Corp" class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-white/45 mb-2">País</label>
+              <select class="input-field">
+                <option value="">Selecciona...</option>
+                <option>Colombia</option>
+                <option>México</option>
+                <option>Argentina</option>
+                <option>Chile</option>
+                <option>Perú</option>
+                <option>España</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white/45 mb-2">Tamaño del equipo</label>
+              <select class="input-field">
+                <option value="">Selecciona...</option>
+                <option>1–5</option>
+                <option>6–20</option>
+                <option>21–100</option>
+                <option>101–500</option>
+                <option>+500</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Industria</label>
+            <select class="input-field">
+              <option value="">Selecciona...</option>
+              <option>Tecnología / Software</option>
+              <option>Finanzas / Fintech</option>
+              <option>Retail / E-commerce</option>
+              <option>Manufactura</option>
+              <option>Salud</option>
+              <option>Educación</option>
+              <option>Consultoría / Servicios</option>
+              <option>Logística</option>
+              <option>Medios / Entretenimiento</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-white/45 mb-2">Sitio web (opcional)</label>
+            <input type="url" placeholder="https://tuempresa.com" class="input-field" />
+          </div>
+          <div class="flex gap-3 mt-2">
+            <button onclick="goStep(1)" class="btn-ghost">← Atrás</button>
+            <button onclick="goStep(3)" class="btn-primary">
+              Continuar
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Use case ── -->
+      <div id="step3" class="hidden animate-fade-up">
+        <div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#E9FF7B">Paso 3 de 3</div>
+        <h1 class="text-3xl font-black mb-2">¿Cómo usarás Tempo?</h1>
+        <p class="text-sm text-white/40 mb-8">Selecciona el caso de uso principal. Podrás agregar más después.</p>
+
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">🎯</div>
+            <div class="font-semibold text-sm mb-1">Gestión de proyectos</div>
+            <div class="text-xs text-white/35 leading-snug">Entregables y milestones de equipos multidisciplinarios</div>
+          </div>
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">🚀</div>
+            <div class="font-semibold text-sm mb-1">Programa de aceleración</div>
+            <div class="text-xs text-white/35 leading-snug">Cohortes de startups o equipos de innovación</div>
+          </div>
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">📊</div>
+            <div class="font-semibold text-sm mb-1">OKRs y metas</div>
+            <div class="text-xs text-white/35 leading-snug">Seguimiento de objetivos trimestrales y entregables clave</div>
+          </div>
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">⚙️</div>
+            <div class="font-semibold text-sm mb-1">Operaciones internas</div>
+            <div class="text-xs text-white/35 leading-snug">Procesos repetitivos, compliance y auditorías</div>
+          </div>
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">🤝</div>
+            <div class="font-semibold text-sm mb-1">Gestión de clientes</div>
+            <div class="text-xs text-white/35 leading-snug">Entregables con clientes externos y SLAs</div>
+          </div>
+          <div class="usecase-card" onclick="selectUseCase(this)">
+            <div class="text-xl mb-2">🏗️</div>
+            <div class="font-semibold text-sm mb-1">Otro / Mixto</div>
+            <div class="text-xs text-white/35 leading-snug">Lo configuramos juntos según tu flujo real</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-white/45 mb-2">Tu rol en la organización</label>
+          <select class="input-field mb-5">
+            <option value="">Selecciona...</option>
+            <option>CEO / Fundador</option>
+            <option>COO / Director de Operaciones</option>
+            <option>Gerente de Proyecto / PMO</option>
+            <option>Líder de Equipo</option>
+            <option>Facilitador / Coordinador</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="goStep(2)" class="btn-ghost">← Atrás</button>
+          <button onclick="submitForm()" class="btn-primary" id="submitBtn">
+            <span id="submitText">Crear workspace</span>
+            <svg id="submitSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SUCCESS ── -->
+      <div id="stepSuccess" class="hidden text-center animate-fade-up">
+        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6" style="background:rgba(233,255,123,0.12);border:2px solid rgba(233,255,123,0.3)">
+          <svg class="w-10 h-10" style="color:#E9FF7B" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h1 class="text-3xl font-black mb-3">¡Workspace listo!</h1>
+        <p class="text-white/45 text-sm mb-2">Tu cuenta de Tempo ha sido creada.</p>
+        <p class="text-white/30 text-xs mb-10">Revisaremos tu información y te contactaremos en menos de 24h.</p>
+        <a href="index.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm" style="background:#E9FF7B;color:#000">
+          Volver al inicio
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function goStep(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById('step'+i).classList.add('hidden');
+        const ind = document.getElementById('ind'+i);
+        ind.className = 'step-indicator ' + (i < n ? 'done' : i === n ? 'active' : 'inactive');
+      });
+      const el = document.getElementById('step'+n);
+      el.classList.remove('hidden');
+      el.style.animation = 'none';
+      setTimeout(() => { el.style.animation = ''; }, 10);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function selectUseCase(el) {
+      document.querySelectorAll('.usecase-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function handleGoogleSignup() {
+      const btn = document.getElementById('googleSignupBtn');
+      document.getElementById('googleSignupText').textContent = 'Conectando...';
+      btn.disabled = true; btn.style.opacity = '0.6';
+      setTimeout(() => { goStep(2); btn.disabled = false; btn.style.opacity = '1'; document.getElementById('googleSignupText').textContent = 'Registrarse con Google'; }, 1500);
+    }
+
+    function submitForm() {
+      const btn = document.getElementById('submitBtn');
+      const txt = document.getElementById('submitText');
+      const spin = document.getElementById('submitSpinner');
+      txt.textContent = 'Creando workspace...';
+      spin.classList.remove('hidden');
+      btn.disabled = true; btn.style.opacity = '0.7';
+      setTimeout(() => {
+        document.getElementById('step3').classList.add('hidden');
+        document.getElementById('stepSuccess').classList.remove('hidden');
+        [1,2,3].forEach(i => { document.getElementById('ind'+i).className = 'step-indicator done'; });
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }, 1800);
+    }
+  </script>
+</body>
+</html>

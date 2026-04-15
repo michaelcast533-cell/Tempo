@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vista por Equipo — Tempo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{amarillo:'#E9FF7B'},fontFamily:{sans:['Inter','system-ui','sans-serif']},animation:{'fade-up':'fadeUp 0.6s ease-out both'},keyframes:{fadeUp:{'0%':{opacity:'0',transform:'translateY(20px)'},'100%':{opacity:'1',transform:'translateY(0)'}}}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body{background:#000;}
+    .card-dark{background:#0d0d0d;border:1px solid rgba(255,255,255,0.07);border-radius:1.25rem;}
+    .btn-primary{background:#E9FF7B;color:#000;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;}
+    .btn-primary:hover{opacity:.88;}
+    .btn-dark{background:#000;color:#E9FF7B;border:2px solid #E9FF7B;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:.75rem;font-size:.875rem;transition:opacity .2s;}
+    .btn-dark:hover{opacity:.85;}
+    .accent-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#E9FF7B;margin-bottom:.75rem;}
+    .accent-tag::before{content:'';display:inline-block;width:1.5rem;height:2px;background:#E9FF7B;margin-right:.5rem;vertical-align:middle;}
+    .shape-oval{border-radius:50%;filter:blur(80px);pointer-events:none;position:absolute;}
+  </style>
+</head>
+<body class="text-white font-sans antialiased">
+
+  <nav class="fixed top-0 inset-x-0 z-50 border-b border-white/5 backdrop-blur-xl" style="background:rgba(0,0,0,0.85)">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#E9FF7B">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#000" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg>
+        </div>
+        <span class="font-black">Tempo</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="../login.html" id="navLoginBtn" class="hidden md:inline text-sm text-white/50 hover:text-white transition-colors">Ingresar</a>
+        <a href="../onboarding.html" class="btn-primary text-sm px-4 py-2">Comenzar gratis</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative pt-36 pb-20 overflow-hidden">
+    <div class="shape-oval top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px]" style="background:radial-gradient(ellipse,rgba(233,255,123,0.08) 0%,transparent 70%)"></div>
+    <div class="relative max-w-4xl mx-auto px-6">
+      <div class="text-sm text-white/30 mb-6">
+        <a href="../index.html" class="hover:text-white transition-colors">Inicio</a><span class="mx-2">/</span>
+        <a href="../index.html#features" class="hover:text-white transition-colors">Funciones</a><span class="mx-2">/</span>
+        <span class="text-white/60">Vista por Equipo</span>
+      </div>
+      <div class="flex items-center gap-4 mb-6 animate-fade-up">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:rgba(233,255,123,0.1);border:1px solid rgba(233,255,123,0.2)">
+          <svg class="w-7 h-7 text-amarillo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/></svg>
+        </div>
+        <div class="accent-tag">Función</div>
+      </div>
+      <h1 class="text-5xl sm:text-6xl font-black tracking-tight leading-tight mb-6 animate-fade-up" style="animation-delay:.1s">
+        Vista por<br/><span style="color:#E9FF7B">Equipo</span>
+      </h1>
+      <p class="text-xl text-white/45 max-w-2xl leading-relaxed animate-fade-up" style="animation-delay:.2s">
+        Visualiza el progreso de todos tus departamentos y equipos en una sola pantalla. Líderes y directivos ven todo. Colaboradores ven lo suyo.
+      </p>
+      <div class="mt-8 animate-fade-up" style="animation-delay:.3s">
+        <a href="../onboarding.html" class="btn-primary">Configurar mi workspace</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard preview -->
+  <section class="py-16 border-y border-white/5" style="background:#070707">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="accent-tag">Vista real</div>
+      <h2 class="text-3xl font-black mb-8">Un vistazo a toda la organización</h2>
+      <div class="card-dark p-6">
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="text-center">
+            <div class="text-xs text-white/25 uppercase tracking-widest mb-1">Equipos</div>
+            <div class="text-3xl font-black">12</div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs text-white/25 uppercase tracking-widest mb-1">Entregables esta semana</div>
+            <div class="text-3xl font-black" style="color:#E9FF7B">34</div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs text-white/25 uppercase tracking-widest mb-1">Tasa de entrega</div>
+            <div class="text-3xl font-black text-green-400">94%</div>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between rounded-xl px-5 py-4" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black" style="background:rgba(233,255,123,0.15);color:#E9FF7B">OPS</div>
+              <div>
+                <div class="text-sm font-semibold">Equipo Operaciones</div>
+                <div class="text-xs text-white/30">Logística · 4 miembros</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-xs text-white/35">4 de 4 entregados</div>
+              <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.1)">
+                <div class="h-full rounded-full" style="width:100%;background:#E9FF7B"></div>
+              </div>
+              <span class="text-xs font-bold" style="color:#E9FF7B">100%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-xl px-5 py-4" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06)">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black" style="background:rgba(134,239,172,0.15);color:#86efac">MKT</div>
+              <div>
+                <div class="text-sm font-semibold">Equipo Marketing</div>
+                <div class="text-xs text-white/30">Growth · 3 miembros</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-xs text-white/35">3 de 4 entregados</div>
+              <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.1)">
+                <div class="h-full rounded-full" style="width:75%;background:#86efac"></div>
+              </div>
+              <span class="text-xs font-bold text-green-400">75%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-xl px-5 py-4" style="background:rgba(248,113,113,0.05);border:1px solid rgba(248,113,113,0.15)">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-black" style="background:rgba(248,113,113,0.15);color:#f87171">FIN</div>
+              <div>
+                <div class="text-sm font-semibold">Equipo Finanzas</div>
+                <div class="text-xs text-white/30">Control · 2 miembros</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-xs text-white/35">1 de 4 entregados</div>
+              <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.1)">
+                <div class="h-full rounded-full" style="width:25%;background:#f87171"></div>
+              </div>
+              <span class="text-xs font-bold text-red-400">25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section class="py-20 max-w-5xl mx-auto px-6">
+    <div class="accent-tag">Roles</div>
+    <h2 class="text-3xl font-black mb-10">Cada quien ve lo que necesita</h2>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="card-dark p-7">
+        <div class="text-2xl mb-3">👤</div>
+        <h3 class="font-bold mb-2">Colaborador</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Ve los deadlines de su equipo y recibe alertas personales. Foco total sin distracciones de otros departamentos.</p>
+      </div>
+      <div class="card-dark p-7" style="border-color:rgba(233,255,123,0.2);background:rgba(233,255,123,0.04)">
+        <div class="text-2xl mb-3">🎯</div>
+        <h3 class="font-bold mb-2">Líder / Gerente</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Vista completa de los equipos que dirige. Aprueba entregables y llega a cada reunión con contexto real sin necesidad de preguntar.</p>
+      </div>
+      <div class="card-dark p-7">
+        <div class="text-2xl mb-3">⚙️</div>
+        <h3 class="font-bold mb-2">Directivo / Admin</h3>
+        <p class="text-white/40 text-sm leading-relaxed">Vista global de toda la organización. Configura programas, accede a analytics agregados y gestiona la estructura de equipos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-6">
+    <div class="max-w-2xl mx-auto rounded-3xl overflow-hidden p-12 text-center relative" style="background:#E9FF7B">
+      <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full opacity-15" style="background:#000"></div>
+      <h2 class="text-3xl font-black text-black mb-4 relative">Visibilidad total<br/>para tu organización.</h2>
+      <p class="text-black/50 text-sm mb-8 relative">Configura tu workspace en menos de 30 minutos. Gratis para empezar.</p>
+      <a href="../onboarding.html" class="btn-dark relative inline-flex">
+        Comenzar gratis
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/5 py-8 text-center text-xs text-white/20">
+    <a href="../index.html" class="hover:text-white/40 transition-colors">← Volver al inicio</a>
+    <span class="mx-4">·</span><span>© 2026 Tempo, Inc.</span>
+  </footer>
+  <script>
+    (function(){const n=localStorage.getItem('tempo_user_name'),b=document.getElementById('navLoginBtn');if(n&&b){b.textContent=n;b.style.color='#E9FF7B';b.style.fontWeight='700';b.href='#';}})();
+  </script>
+</body>
+</html>
